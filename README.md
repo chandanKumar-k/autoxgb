@@ -40,12 +40,14 @@ SHAP explanations and a model card.
 
 **Status: alpha (0.5.0, not yet on PyPI).** The validation core, CLI, Python
 and scikit-learn APIs, and MCP server are tested in CI (about 400 tests) and
-are what we would point a new user at. Other parts are rougher: the Studio is a
-single-user local tool with leftover endpoints
-([#14](https://github.com/esploro-group/autoxgb/issues/14)), and walk-forward
-fold scores are tuning scores, so they are optimistic
-([#15](https://github.com/esploro-group/autoxgb/issues/15)). Expect breaking
-changes before 1.0. See [Roadmap](#roadmap).
+are what we would point a new user at. The Studio remains a single-user local tool. The Chat and Pipelines views were
+removed, and the unused chat and WebSocket endpoints have since been removed
+([#356](https://github.com/esploro-group/autoxgb/pull/356)); the pipelines API
+is read-only. Walk-forward fold scores used to choose hyperparameters are
+optimistic tuning scores, now labelled in the model card, CLI and Studio
+([#106](https://github.com/esploro-group/autoxgb/pull/106)). Use the untouched
+out-of-time holdout for the final score. Expect breaking changes before 1.0.
+See [Roadmap](#roadmap).
 
 ## Quickstart
 
@@ -341,8 +343,12 @@ as do `train`, `validate`, `forecast`, `compare` and `inventory`.
 
 The leakage checks are heuristics. They catch label copies, strong
 single-column proxies, post-dated columns, identifiers and row counters. They
-cannot detect a feature that was computed with future information upstream
-([#21](https://github.com/esploro-group/autoxgb/issues/21)).
+cannot reliably detect arbitrary features computed with future information
+upstream. The [leakage research benchmark](research/leakage/README.md)
+([#371](https://github.com/esploro-group/autoxgb/pull/371),
+[#384](https://github.com/esploro-group/autoxgb/pull/384)) evaluates a
+shift-based detector, but it can also flag legitimate autocorrelated
+features. The detector remains research-only, not a default check.
 
 ## Integrations
 
